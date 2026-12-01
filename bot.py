@@ -103,7 +103,7 @@ def catalog_url(limit: str | int | None = None) -> str:
     lim = limit if limit is not None else next(LIMITS_CYCLE)
     cat = f"Category={CATEGORY}&" if CATEGORY else ""
     return (
-        "https://catalog.roblox.com/v1/search/items/details"
+        "https://catalog.roblox.com/v2/search/items/details"
         f"?{cat}CreatorType=1&CreatorTargetId={CREATOR_ID}&SortType=3&Limit={lim}&IncludeNotForSale=true"
     )
 
