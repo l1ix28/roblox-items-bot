@@ -156,10 +156,13 @@ class ProxyPool:
             )
         return delay
 
-    def failed(self, slot: dict) -> None:
+    def failed(self, slot: dict) -> float:
+        slot["fails"] += 1
         self.err_count += 1
         self.streak += 1
-        slot["at"] = max(slot["at"], time.monotonic() + 3)
+        delay = min(60.0, 3.0 * (1.5 ** (slot["fails"] - 1)))
+        slot["at"] = max(slot["at"], time.monotonic() + delay)
+        return delay
 
     def ok(self, slot: dict) -> None:
         slot["fails"] = 0
