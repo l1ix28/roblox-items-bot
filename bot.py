@@ -104,11 +104,8 @@ def catalog_url(limit: str | int | None = None) -> str:
     cat = f"Category={CATEGORY}&" if CATEGORY else ""
     return (
         "https://catalog.roblox.com/v2/search/items/details"
-        f"?{cat}CreatorType=1&CreatorTargetId={CREATOR_ID}&SortType=3&Limit={lim}&IncludeNotForSale=true"
+        f"?{cat}CreatorType=1&CreatorTargetId={CREATOR_ID}&Limit={lim}&IncludeNotForSale=true"
     )
-
-
-POLL_URL = catalog_url(POLL_LIMIT)
 
 # ----------------------------------------------------------------- state ----
 state: dict[int, bool] = {}  # asset id -> est limité
